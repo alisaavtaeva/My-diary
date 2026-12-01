@@ -1,4 +1,4 @@
-const CACHE_NAME = 'diary-cache-v1';
+const CACHE_NAME = 'diary-cache-v2'; // Обновили версию!
 const urlsToCache = [
     './',
     './index.html',
