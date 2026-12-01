@@ -1,11 +1,5 @@
-const CACHE_NAME = 'diary-cache-v10'; // Поставили версию 10! Это заставит телефон скачать новый дизайн.
-const urlsToCache = [
-    './',
-    './index.html',
-    './style.css',
-    './script.js',
-    './manifest.json'
-];
+const CACHE_NAME = 'diary-cache-v11'; // Обязательно меняем версию!
+const urlsToCache = [ './', './index.html', './style.css', './script.js', './manifest.json' ];
 
 self.addEventListener('install', event => {
     event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache)));
