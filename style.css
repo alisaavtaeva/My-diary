@@ -34,7 +34,7 @@ body {
     align-items: flex-start; 
     margin-bottom: 25px; 
     position: relative; 
-    min-height: 120px; 
+    min-height: 150px; /* Увеличили высоту, чтобы поместился большой котик */
 }
 .greeting h1 { 
     font-size: 32px; 
@@ -43,7 +43,7 @@ body {
     color: #B89EF5; 
     margin-bottom: 10px; 
     position: relative;
-    z-index: 2;
+    z-index: 2; /* Текст будет поверх котика, если что */
 }
 .greeting p { 
     font-size: 14px; 
@@ -53,28 +53,76 @@ body {
     z-index: 2;
 }
 
-/* Твоя круглая фотка */
+/* Твоя круглая фотка (СДЕЛАЛИ БОЛЬШЕ) */
 .cat-image { 
-    width: 110px; 
-    height: 110px; 
+    width: 150px; /* Было 110px, стало 150px */
+    height: 150px; /* Было 110px, стало 150px */
     object-fit: cover; 
     border-radius: 50%; 
-    border: 2px solid #B89EF5; 
+    border: 3px solid #B89EF5; /* Сделали рамку чуть толще */
     position: absolute; 
-    right: 0px; 
-    top: 0px; 
+    right: -10px; /* Чуть сдвинули вправо, чтобы было ровно */
+    top: -10px; 
     z-index: 1; 
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); 
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); 
 }
 
-/* Карточка прогресса */
-.progress-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px; padding: 20px; margin-bottom: 20px; position: relative; z-index: 2; }
-.progress-text { font-size: 13px; color: #d1d1d1; margin-bottom: 10px; }
-.progress-numbers { font-size: 32px; font-weight: 700; color: #B89EF5; margin-bottom: 15px; }
-.progress-bar-container { width: 100%; height: 6px; background: #2a2a2a; border-radius: 10px; overflow: hidden; }
-.progress-bar { height: 100%; background: #B89EF5; width: 0%; border-radius: 10px; transition: width 0.4s ease; }
-.motivation-badge { position: absolute; bottom: 20px; right: 20px; background: #1c1c1e; padding: 6px 12px; border-radius: 20px; font-size: 11px; color: #B89EF5; border: 1px solid rgba(184, 158, 245, 0.2); }
+/* Карточка прогресса (ИСПРАВЛЕНА) */
+.progress-card { 
+    background: rgba(255, 255, 255, 0.03); 
+    border: 1px solid rgba(255, 255, 255, 0.08); 
+    border-radius: 24px; 
+    padding: 20px; 
+    margin-bottom: 20px; 
+    position: relative; 
+    z-index: 2; 
+}
+.progress-text { 
+    font-size: 13px; 
+    color: #d1d1d1; 
+    margin-bottom: 15px; 
+}
 
+/* Новая строка: цифры слева, плашка справа */
+.progress-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 15px;
+}
+
+.progress-numbers { 
+    font-size: 36px; /* Цифры стали чуть больше */
+    font-weight: 700; 
+    color: #B89EF5; 
+    line-height: 1;
+}
+.motivation-badge { 
+    background: #1c1c1e; 
+    padding: 8px 14px; 
+    border-radius: 20px; 
+    font-size: 12px; 
+    color: #B89EF5; 
+    border: 1px solid rgba(184, 158, 245, 0.2); 
+    margin-bottom: 5px; /* Чтобы плашка не прилипала к низу */
+}
+.progress-bar-container { 
+    width: 100%; 
+    height: 6px; 
+    background: #2a2a2a; 
+    border-radius: 10px; 
+    overflow: hidden; 
+}
+.progress-bar { 
+    height: 100%; 
+    background: #B89EF5; 
+    width: 0%; 
+    border-radius: 10px; 
+    transition: width 0.4s ease; 
+}
+
+/* Добавление задачи */
+.add-task-container { display: flex; background: #1c1c1e; border-radius: 20px; padding: 5px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.05); position: relative; z-index: 2; }
 /* Добавление задачи */
 .add-task-container { display: flex; background: #1c1c1e; border-radius: 20px; padding: 5px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.05); position: relative; z-index: 2; }
 #task-input { flex: 1; background: transparent; border: none; color: #ffffff; padding: 15px; font-size: 15px; outline: none; width: 100%; }
