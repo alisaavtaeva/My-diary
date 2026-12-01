@@ -1,70 +1,66 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Элементы главного экрана
+    // --- ЭЛЕМЕНТЫ ---
     const taskInput = document.getElementById('task-input');
     const addButton = document.getElementById('add-button');
     const taskList = document.getElementById('task-list');
     const completedCountEl = document.getElementById('completed-count');
     const totalCountEl = document.getElementById('total-count');
     const progressBar = document.getElementById('progress-bar');
-
-    // Элементы навигации и других экранов
+    
     const navItems = document.querySelectorAll('.nav-item');
     const views = document.querySelectorAll('.view');
-    const statDone = document.getElementById('stat-done');
-    const statPending = document.getElementById('stat-pending');
     const clearDataBtn = document.getElementById('clear-data-btn');
 
-    // Модальное окно мема
+    // Мемы
     const openMemeBtn = document.getElementById('open-meme');
     const closeMemeBtn = document.getElementById('close-meme');
     const memeModal = document.getElementById('meme-modal');
     const memeImageDiv = document.getElementById('meme-image');
 
-    // Загружаем дела из памяти
     let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
 
-    function saveTasks() {
-        localStorage.setItem('tasks', JSON.stringify(tasks));
-    }
+    function saveTasks() { localStorage.setItem('tasks', JSON.stringify(tasks)); }
 
     function updateUI() {
         const total = tasks.length;
         const completed = tasks.filter(t => t.done).length;
-        const pending = total - completed;
-
-        // Обновляем прогресс
         completedCountEl.textContent = completed;
         totalCountEl.textContent = total;
         progressBar.style.width = total === 0 ? '0%' : (completed / total * 100) + '%';
-
-        // Обновляем статистику
-        statDone.textContent = completed;
-        statPending.textContent = pending;
     }
 
-    function renderTasks() {
+    function renderTasks(justAddedId = null) {
         taskList.innerHTML = '';
         
-        // Сортируем: сначала закрепленные, потом остальные
         tasks.sort((a, b) => {
             if (a.pinned && !b.pinned) return -1;
             if (!a.pinned && b.pinned) return 1;
-            return 0; // Остаются в порядке добавления
+            return 0;
         });
         
         tasks.forEach((task, index) => {
             const li = document.createElement('li');
             if (task.done) li.classList.add('done');
             if (task.pinned) li.classList.add('pinned');
+            if (task.id === justAddedId) li.classList.add('just-done'); // Анимация взрыва
 
             const checkbox = document.createElement('div');
             checkbox.classList.add('checkbox');
-            checkbox.addEventListener('click', () => toggleTask(index));
+            
+            // Логика выполнения с анимацией
+            const toggleTask = () => {
+                tasks[index].done = !tasks[index].done;
+                tasks[index].id = Date.now(); // Присваиваем ID для анимации
+                saveTasks();
+                renderTasks(tasks[index].id); // Передаем ID, чтобы сработала анимация
+            };
+
+            checkbox.addEventListener('click', toggleTask);
 
             const span = document.createElement('span');
             span.className = 'task-text';
             span.textContent = task.text;
-            span.addEventListener('click', () => toggleTask(index));
+            span.addEventListener('click', toggleTask);
 
             const leftPart = document.createElement('div');
             leftPart.style.display = 'flex';
@@ -73,14 +69,12 @@ document.addEventListener('DOMContentLoaded', () => {
             leftPart.appendChild(checkbox);
             leftPart.appendChild(span);
 
-            // Кнопки действий (Закрепить, Удалить)
             const actions = document.createElement('div');
             actions.className = 'task-actions';
 
             const pinBtn = document.createElement('button');
             pinBtn.className = `action-btn pin-btn ${task.pinned ? 'active' : ''}`;
-            pinBtn.innerHTML = '★'; // Звездочка
-            pinBtn.title = 'Закрепить';
+            pinBtn.innerHTML = '★';
             pinBtn.addEventListener('click', () => {
                 tasks[index].pinned = !tasks[index].pinned;
                 saveTasks();
@@ -90,7 +84,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const delBtn = document.createElement('button');
             delBtn.className = 'action-btn';
             delBtn.innerHTML = '✕';
-            delBtn.title = 'Удалить';
             delBtn.addEventListener('click', () => {
                 tasks.splice(index, 1);
                 saveTasks();
@@ -104,76 +97,63 @@ document.addEventListener('DOMContentLoaded', () => {
             li.appendChild(actions);
             taskList.appendChild(li);
         });
-        
         updateUI();
-    }
-
-    function toggleTask(index) {
-        tasks[index].done = !tasks[index].done;
-        saveTasks();
-        renderTasks();
     }
 
     function addTask() {
         const text = taskInput.value.trim();
         if (text) {
-            tasks.push({ text, done: false, pinned: false });
+            const newTask = { text, done: false, pinned: false, id: Date.now() };
+            tasks.push(newTask);
             saveTasks();
-            renderTasks();
+            renderTasks(newTask.id); // Анимация при добавлении
             taskInput.value = '';
         }
     }
 
     addButton.addEventListener('click', addTask);
-    taskInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') addTask();
-    });
+    taskInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') addTask(); });
 
-    // === НАВИГАЦИЯ ===
+    // --- НАВИГАЦИЯ ---
     navItems.forEach(item => {
         item.addEventListener('click', () => {
-            // Убираем active со всех
             navItems.forEach(nav => nav.classList.remove('active'));
             views.forEach(view => view.classList.remove('active'));
-
-            // Добавляем active на нажатый
             item.classList.add('active');
-            const targetId = item.getAttribute('data-target');
-            document.getElementById(targetId).classList.add('active');
+            document.getElementById(item.getAttribute('data-target')).classList.add('active');
         });
     });
 
-    // === НАСТРОЙКИ ===
+    // --- НАСТРОЙКИ ---
     clearDataBtn.addEventListener('click', () => {
         if(confirm('Ты уверена, что хочешь удалить все дела?')) {
             tasks = [];
             saveTasks();
             renderTasks();
-            alert('Все дела удалены!');
         }
     });
 
-    // === МЕМЫ ===
+    // --- МЕМЫ (Работает без твоего участия, тянет картинки из сети) ---
     openMemeBtn.addEventListener('click', async () => {
         memeModal.style.display = 'flex';
-        memeImageDiv.innerHTML = 'Загружаю...';
+        memeImageDiv.innerHTML = 'Ищу мем... 🐈‍⬛';
         try {
-            const response = await fetch('https://justmeme.wtf/api/v1/random');
+            // Бесплатный API, который отдает случайные мемы
+            const response = await fetch('https://meme-api.com/gimme/wholesomememes'); 
             const data = await response.json();
-            if (data && data.imageUrl) {
-                memeImageDiv.innerHTML = `<img src="${data.imageUrl}" alt="Мем">`;
+            if (data && data.url) {
+                memeImageDiv.innerHTML = `<img src="${data.url}" alt="Мем">`;
             } else {
-                memeImageDiv.textContent = 'Не удалось загрузить мем :(';
+                memeImageDiv.textContent = 'Котик не нашел мем :(';
             }
         } catch (error) {
-            memeImageDiv.textContent = 'Ошибка загрузки мема.';
+            memeImageDiv.textContent = 'Ошибка связи с космосом.';
         }
     });
 
     closeMemeBtn.addEventListener('click', () => memeModal.style.display = 'none');
     memeModal.addEventListener('click', (e) => { if (e.target === memeModal) memeModal.style.display = 'none'; });
 
-    // Запуск
     renderTasks();
 });
 
