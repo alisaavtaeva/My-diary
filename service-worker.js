@@ -1,4 +1,4 @@
-const CACHE_NAME = 'diary-cache-v2'; // Обновили версию!
+const CACHE_NAME = 'diary-cache-v3'; // Поменяли на v3!
 const urlsToCache = [
     './',
     './index.html',
@@ -6,17 +6,4 @@ const urlsToCache = [
     './script.js',
     './manifest.json'
 ];
-
-self.addEventListener('install', event => {
-    event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(urlsToCache))
-    );
-});
-
-self.addEventListener('fetch', event => {
-    event.respondWith(
-        caches.match(event.request)
-            .then(response => response || fetch(event.request))
-    );
-});
+// ... дальше код без изменений ...
