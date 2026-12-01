@@ -7,10 +7,8 @@
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#121212">
-    <!-- Иконка для iOS -->
     <link rel="apple-touch-icon" href="icons/icon-512.png">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Подключаем библиотеку для графиков -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
@@ -23,8 +21,8 @@
                     <h1>привет,<br>солнце ♡</h1>
                     <p>сегодня ты можешь<br>больше, чем думаешь ♡</p>
                 </div>
-                <!-- Фото котика с одеждой -->
                 <div class="cat-container">
+                    <!-- Здесь твой котик. Если картинки нет, покажет запасную -->
                     <img src="icons/my-cat.jpg" class="cat-image" alt="Котик" onerror="this.src='https://cdn-icons-png.flaticon.com/512/616/616430.png'">
                     <div id="home-cat-accessory" class="cat-accessory"></div>
                 </div>
@@ -34,7 +32,10 @@
                 <div class="progress-text"><span class="sparkle">✨</span> твои дела на сегодня:</div>
                 <div class="progress-numbers"><span id="completed-count">0</span> / <span id="total-count">0</span></div>
                 <div class="progress-bar-container"><div class="progress-bar" id="progress-bar"></div></div>
-                <div class="motivation-badge">ты справишься ♡</div>
+                <!-- Плашка теперь в обычном потоке и не съедет -->
+                <div class="badge-container">
+                    <div class="motivation-badge">ты справишься ♡</div>
+                </div>
             </div>
 
             <div class="add-task-container">
@@ -57,20 +58,18 @@
                 <h2 class="page-title">твой календарь ✨</h2>
                 <div class="calendar-controls">
                     <button id="prev-month">◀</button>
-                    <span id="current-month-year">Октябрь 2023</span>
+                    <span id="current-month-year">Загрузка...</span>
                     <button id="next-month">▶</button>
                 </div>
             </header>
             
             <div class="calendar-banner">
-                <div class="astronaut-cat">🐈‍⬛</div>
-                <div class="banner-text"><strong>покорми котика</strong><br><span>за выполненные дела!</span></div>
-                <button class="feed-btn">дать вкусняшку ✨</button>
+                <div class="astronaut-cat" id="feed-cat-icon">🐈‍⬛</div>
+                <div class="banner-text"><strong>покорми котика</strong><br><span>он очень старается!</span></div>
+                <button class="feed-btn" id="feed-btn">дать печеньку 🍪</button>
             </div>
 
-            <div class="calendar-grid" id="calendar-grid">
-                <!-- Дни генерируются через JS -->
-            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
         </main>
 
         <!-- ЭКРАН 3: СТАТИСТИКА -->
@@ -81,20 +80,18 @@
 
             <div class="level-card">
                 <div class="level-info">
-                    <span class="level-badge">Уровень 4: Магистр Дел</span>
-                    <span class="xp-text">850 XP до lvl 5</span>
+                    <span class="level-badge" id="level-display">Уровень 1: Новичок</span>
+                    <span class="xp-text" id="xp-display">0 / 50 XP</span>
                 </div>
                 <div class="progress-bar-container" style="margin-top: 10px;">
-                    <div class="progress-bar" style="width: 70%; background: #B89EF5;"></div>
+                    <div class="progress-bar" id="xp-progress" style="width: 0%; background: #B89EF5;"></div>
                 </div>
             </div>
 
-            <!-- Блок с графиком -->
             <div class="chart-container">
                 <div class="chart-filters">
                     <button class="filter-btn active" data-period="week">Неделя</button>
                     <button class="filter-btn" data-period="month">Месяц</button>
-                    <button class="filter-btn" data-period="year">Год</button>
                 </div>
                 <div class="canvas-wrapper">
                     <canvas id="statsChart"></canvas>
@@ -119,21 +116,15 @@
                 </div>
                 <p>приодень помощника</p>
                 
-                <!-- Выбор одежды -->
                 <div class="accessories-list">
-                    <div class="accessory-item" data-acc="">❌</div>
-                    <div class="accessory-item" data-acc="🎩">🎩</div>
-                    <div class="accessory-item" data-acc="👑">👑</div>
-                    <div class="accessory-item" data-acc="🎀">🎀</div>
-                    <div class="accessory-item" data-acc="🕶️">🕶️</div>
+                    <div class="accessory-item" data-acc="">❌ Без всего</div>
+                    <div class="accessory-item" data-acc="🎩">🎩 Шляпа</div>
+                    <div class="accessory-item" data-acc="👑">👑 Корона</div>
+                    <div class="accessory-item" data-acc="🎀">🎀 Бантик</div>
                 </div>
             </div>
 
             <div class="settings-group">
-                <div class="setting-item">
-                    <span>Ночной режим 🌙</span>
-                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
-                </div>
                 <div class="setting-item">
                     <button class="settings-btn" id="clear-data-btn">Очистить все дела 🗑️</button>
                 </div>
@@ -149,7 +140,7 @@
         </nav>
     </div>
 
-    <!-- Модалка для мемов -->
+    <!-- Модалки -->
     <div id="meme-modal" class="modal">
         <div class="modal-content">
             <span class="close-btn" id="close-meme">&times;</span>
@@ -157,13 +148,21 @@
         </div>
     </div>
 
-    <!-- Модалка для календаря -->
     <div id="event-modal" class="modal">
         <div class="modal-content">
             <span class="close-btn" id="close-event">&times;</span>
             <h3 id="event-date-title">Событие</h3>
             <input type="text" id="event-input" placeholder="Что случилось в этот день?">
             <button id="save-event-btn" class="save-btn">Сохранить</button>
+        </div>
+    </div>
+
+    <div id="levelup-modal" class="modal">
+        <div class="modal-content levelup-content">
+            <h2>УРА! 🎉</h2>
+            <p>Ты повысила уровень!</p>
+            <div class="new-level-icon">⭐</div>
+            <button class="save-btn" id="close-levelup">Супер!</button>
         </div>
     </div>
 
