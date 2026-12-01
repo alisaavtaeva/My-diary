@@ -1,19 +1,20 @@
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; -webkit-tap-highlight-color: transparent; }
 body { background-color: #0f0f11; color: #ffffff; display: flex; justify-content: center; overflow-x: hidden; }
 .app-container { width: 100%; max-width: 400px; padding: 20px; padding-bottom: 100px; min-height: 100vh; background: radial-gradient(circle at top right, #1e1b2b, #0f0f11 40%); position: relative; }
-
-/* Навигация */
 .view { display: none; animation: fadeIn 0.3s ease; }
 .view.active { display: block; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-/* Шапка */
+/* Шапка и Котик с одеждой */
 .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; position: relative; min-height: 150px; }
 .greeting h1 { font-size: 32px; font-weight: 700; line-height: 1.1; color: #B89EF5; margin-bottom: 10px; z-index: 2; position: relative; }
 .greeting p { font-size: 14px; color: #9e9e9e; line-height: 1.4; z-index: 2; position: relative; }
-.cat-image { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; border: 3px solid #B89EF5; position: absolute; right: -10px; top: -10px; z-index: 1; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
 
-/* Карточка прогресса (ИСПРАВЛЕНО) */
+.cat-container { position: absolute; right: -10px; top: -10px; width: 140px; height: 140px; z-index: 1; }
+.cat-image { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid #B89EF5; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+.cat-accessory { position: absolute; top: -15px; right: 0px; font-size: 50px; z-index: 3; pointer-events: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+
+/* Карточка прогресса */
 .progress-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px; padding: 20px; padding-bottom: 45px; margin-bottom: 20px; position: relative; z-index: 2; }
 .progress-text { font-size: 13px; color: #d1d1d1; margin-bottom: 10px; }
 .progress-numbers { font-size: 36px; font-weight: 700; color: #B89EF5; margin-bottom: 15px; line-height: 1; }
@@ -21,96 +22,88 @@ body { background-color: #0f0f11; color: #ffffff; display: flex; justify-content
 .progress-bar { height: 100%; background: linear-gradient(90deg, #9b7eed, #B89EF5); width: 0%; border-radius: 10px; transition: width 0.4s ease; }
 .motivation-badge { position: absolute; bottom: 15px; right: 20px; background: rgba(184, 158, 245, 0.1); padding: 6px 12px; border-radius: 20px; font-size: 11px; color: #B89EF5; border: 1px solid rgba(184, 158, 245, 0.3); }
 
-/* Добавление задачи */
-.add-task-container { display: flex; background: #1c1c1e; border-radius: 20px; padding: 5px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.05); z-index: 2; position: relative; }
+/* Задачи */
+.add-task-container { display: flex; background: #1c1c1e; border-radius: 20px; padding: 5px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.05); }
 #task-input { flex: 1; background: transparent; border: none; color: #ffffff; padding: 15px; font-size: 15px; outline: none; }
-#task-input::placeholder { color: #666; }
-.circle-btn { width: 45px; height: 45px; border-radius: 50%; background: #B89EF5; border: none; color: #000; font-size: 20px; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: transform 0.2s; }
-.circle-btn:active { transform: scale(0.9); }
-
-/* Список задач и АНИМАЦИЯ */
+.circle-btn { width: 45px; height: 45px; border-radius: 50%; background: #B89EF5; border: none; color: #000; font-size: 20px; cursor: pointer; }
 .task-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px; }
 .task-list li { background: #1c1c1e; border-radius: 20px; padding: 15px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255, 255, 255, 0.03); animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
 @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .task-list li.pinned { border-color: rgba(184, 158, 245, 0.4); background: linear-gradient(90deg, #1c1c1e, rgba(184,158,245,0.05)); }
-.task-list li.done span.task-text { color: #666; text-decoration: line-through; opacity: 0.7; }
-
-/* Эффект взрыва при выполнении */
-@keyframes explode { 0% { transform: scale(1); } 50% { transform: scale(1.05); background-color: rgba(184, 158, 245, 0.2); } 100% { transform: scale(1); } }
+.task-list li.done span.task-text { color: #666; text-decoration: line-through; }
 .task-list li.just-done { animation: explode 0.4s ease; }
+@keyframes explode { 0% { transform: scale(1); } 50% { transform: scale(1.05); background-color: rgba(184, 158, 245, 0.2); } 100% { transform: scale(1); } }
+.task-list li span.task-text { flex: 1; font-size: 15px; cursor: pointer; }
+.task-actions { display: flex; gap: 10px; }
+.action-btn { background: none; border: none; font-size: 18px; cursor: pointer; opacity: 0.4; }
+.pin-btn.active { color: #B89EF5; opacity: 1; }
+.checkbox { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #555; margin-right: 15px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+.task-list li.done .checkbox { background: #B89EF5; border-color: #B89EF5; }
+.task-list li.done .checkbox::after { content: '✓'; color: #000; font-weight: bold; }
 
-.task-list li span.task-text { flex: 1; font-size: 15px; cursor: pointer; transition: color 0.2s; }
-.task-actions { display: flex; gap: 10px; align-items: center; }
-.action-btn { background: none; border: none; font-size: 18px; cursor: pointer; opacity: 0.4; transition: 0.2s; }
-.action-btn:hover { opacity: 1; }
-.pin-btn.active { color: #B89EF5; opacity: 1; text-shadow: 0 0 8px rgba(184, 158, 245, 0.8); }
-
-/* Чекбокс */
-.checkbox { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #555; margin-right: 15px; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: all 0.3s; }
-.task-list li.done .checkbox { background: #B89EF5; border-color: #B89EF5; transform: rotate(360deg); }
-.task-list li.done .checkbox::after { content: '✓'; color: #000; font-size: 14px; font-weight: bold; }
-
-/* Кнопка мема */
-.meme-button-container { background: linear-gradient(135deg, rgba(184, 158, 245, 0.15), rgba(28, 28, 30, 0.8)); border: 1px solid rgba(184, 158, 245, 0.5); border-radius: 20px; padding: 15px; display: flex; align-items: center; cursor: pointer; margin-bottom: 20px; transition: 0.3s; }
-.meme-button-container:hover { background: rgba(184, 158, 245, 0.2); }
+/* Мемы */
+.meme-button-container { background: linear-gradient(135deg, rgba(184, 158, 245, 0.15), rgba(28, 28, 30, 0.8)); border: 1px solid rgba(184, 158, 245, 0.5); border-radius: 20px; padding: 15px; display: flex; align-items: center; cursor: pointer; }
 .meme-icon { font-size: 30px; margin-right: 15px; }
-.meme-text { flex: 1; font-size: 13px; color: #fff; line-height: 1.3; }
+.meme-text { flex: 1; font-size: 13px; }
 .meme-text span { color: #9e9e9e; font-size: 11px; }
 .meme-arrow { color: #B89EF5; font-size: 20px; }
 
-/* НИЖНЕЕ МЕНЮ */
+/* Меню */
 .bottom-nav { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: calc(100% - 40px); max-width: 360px; background: rgba(28, 28, 30, 0.95); backdrop-filter: blur(10px); border-radius: 25px; padding: 10px 20px; display: flex; justify-content: space-between; border: 1px solid rgba(255, 255, 255, 0.05); z-index: 10; }
-.nav-item { display: flex; flex-direction: column; align-items: center; color: #555; font-size: 10px; gap: 4px; cursor: pointer; transition: 0.2s; }
-.nav-item .icon { font-size: 20px; filter: grayscale(100%); transition: 0.2s; }
+.nav-item { display: flex; flex-direction: column; align-items: center; color: #555; font-size: 10px; gap: 4px; cursor: pointer; }
+.nav-item .icon { font-size: 20px; filter: grayscale(100%); }
 .nav-item.active { color: #B89EF5; }
 .nav-item.active .icon { filter: grayscale(0%); transform: translateY(-2px); }
 
-/* НОВЫЕ ЭКРАНЫ */
+/* Экраны */
 .page-header { margin-bottom: 20px; }
 .page-title { font-size: 24px; font-weight: 700; color: #fff; }
+.calendar-controls { display: flex; justify-content: space-between; align-items: center; background: #1c1c1e; padding: 10px 15px; border-radius: 15px; margin-top: 10px; }
+.calendar-controls button { background: none; border: none; color: #B89EF5; font-size: 18px; cursor: pointer; }
 
 /* Календарь */
 .calendar-banner { background: #1c1c1e; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05); }
-.astronaut-cat { font-size: 60px; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
-@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+.astronaut-cat { font-size: 60px; margin-bottom: 10px; animation: float 3s infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .banner-text strong { color: #B89EF5; font-size: 16px; }
 .banner-text span { font-size: 12px; color: #888; }
-.feed-btn { margin-top: 15px; background: rgba(255,255,255,0.1); border: none; padding: 8px 16px; border-radius: 20px; color: #fff; font-size: 12px; cursor: pointer; transition: 0.2s; }
-.feed-btn:active { background: rgba(255,255,255,0.2); }
+.feed-btn { margin-top: 15px; background: rgba(255,255,255,0.1); border: none; padding: 8px 16px; border-radius: 20px; color: #fff; font-size: 12px; cursor: pointer; }
 
 .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; }
 .weekday { font-size: 12px; color: #666; margin-bottom: 10px; }
-.day { width: 100%; aspect-ratio: 1; display: flex; justify-content: center; align-items: center; border-radius: 50%; font-size: 14px; color: #ddd; background: rgba(255,255,255,0.02); }
-.day.done-day { background: #B89EF5; color: #000; font-weight: bold; box-shadow: 0 0 10px rgba(184, 158, 245, 0.4); }
-.day.star-day::after { content: '★'; font-size: 8px; position: absolute; }
+.day { width: 100%; aspect-ratio: 1; display: flex; justify-content: center; align-items: center; border-radius: 50%; font-size: 14px; color: #ddd; background: #2a2a2a; cursor: pointer; transition: 0.2s; border: 1px solid transparent; }
+.day:hover { border-color: #B89EF5; }
+.day.has-event { background: #B89EF5; color: #000; font-weight: bold; box-shadow: 0 0 10px rgba(184, 158, 245, 0.4); }
+.day.empty { background: transparent; cursor: default; }
 
-/* Статистика */
-.level-card { background: #1c1c1e; padding: 20px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 20px; }
-.level-info { display: flex; flex-direction: column; gap: 5px; }
+/* Графики */
+.level-card { background: #1c1c1e; padding: 20px; border-radius: 24px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05); }
 .level-badge { font-size: 16px; font-weight: 700; color: #B89EF5; }
 .xp-text { font-size: 12px; color: #666; }
+.chart-container { background: #1c1c1e; padding: 20px; border-radius: 24px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05); }
+.chart-filters { display: flex; gap: 10px; margin-bottom: 15px; }
+.filter-btn { background: #2a2a2a; border: none; color: #aaa; padding: 5px 10px; border-radius: 10px; font-size: 12px; cursor: pointer; }
+.filter-btn.active { background: #B89EF5; color: #000; font-weight: bold; }
+.canvas-wrapper { width: 100%; height: 200px; }
+.chart-legend { font-size: 11px; color: #aaa; text-align: center; margin-top: 10px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+.dot.purple { background: #B89EF5; }
+.dot.grey { background: #444; }
 
-.chart-container { background: #1c1c1e; padding: 20px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 20px; text-align: center; }
-.activity-chart { width: 100%; height: 80px; }
-.chart-text { font-size: 12px; color: #888; margin-top: 10px; }
-
-.achievements-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-.achieve-card { background: #1c1c1e; padding: 15px 10px; border-radius: 20px; text-align: center; border: 1px solid rgba(255,255,255,0.05); }
-.achieve-card span { font-size: 24px; }
-.achieve-card p { font-size: 10px; color: #aaa; margin-top: 5px; }
-.achieve-card.locked { opacity: 0.4; }
+/* Одежда */
+.pet-customization { background: #1c1c1e; padding: 20px; border-radius: 24px; text-align: center; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05); }
+.pet-preview-container { position: relative; width: 120px; height: 120px; margin: 0 auto 15px; }
+.pet-preview-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2px solid #B89EF5; }
+.pet-customization p { font-size: 14px; color: #B89EF5; margin-bottom: 15px; }
+.accessories-list { display: flex; justify-content: center; gap: 10px; }
+.accessory-item { font-size: 24px; background: #2a2a2a; padding: 10px; border-radius: 15px; cursor: pointer; transition: 0.2s; border: 1px solid transparent; }
+.accessory-item:hover, .accessory-item.selected { border-color: #B89EF5; background: #333; }
 
 /* Настройки */
-.pet-customization { background: #1c1c1e; padding: 30px 20px; border-radius: 24px; text-align: center; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05); }
-.pet-preview { font-size: 80px; margin-bottom: 15px; }
-.pet-customization p { font-size: 14px; color: #B89EF5; }
-
 .settings-group { background: #1c1c1e; border-radius: 24px; padding: 10px 20px; border: 1px solid rgba(255,255,255,0.05); }
 .setting-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
 .setting-item:last-child { border-bottom: none; }
 .settings-btn { background: none; border: none; color: #ff6b6b; font-size: 14px; cursor: pointer; }
-
-/* Переключатели (Toggle) */
 .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
 .switch input { opacity: 0; width: 0; height: 0; }
 .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #333; transition: .4s; border-radius: 24px; }
@@ -118,8 +111,13 @@ body { background-color: #0f0f11; color: #ffffff; display: flex; justify-content
 input:checked + .slider { background-color: #B89EF5; }
 input:checked + .slider:before { transform: translateX(20px); }
 
-/* Модалка */
+/* Модалки */
 .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 100; justify-content: center; align-items: center; }
-.modal-content { background: #1c1c1e; padding: 20px; border-radius: 24px; max-width: 90%; max-height: 80%; position: relative; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-.close-btn { position: absolute; top: -15px; right: -15px; background: #B89EF5; color: #000; width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; font-weight: bold; cursor: pointer; box-shadow: 0 2px 10px rgba(184,158,245,0.5); }
+.modal-content { background: #1c1c1e; padding: 25px; border-radius: 24px; max-width: 90%; width: 320px; position: relative; text-align: center; }
+.close-btn { position: absolute; top: -15px; right: -15px; background: #B89EF5; color: #000; width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; font-weight: bold; cursor: pointer; }
 #meme-image img { max-width: 100%; max-height: 60vh; border-radius: 12px; }
+
+/* Календарная модалка */
+#event-date-title { margin-bottom: 15px; color: #B89EF5; }
+#event-input { width: 100%; padding: 12px; background: #2a2a2a; border: 1px solid #444; border-radius: 10px; color: white; margin-bottom: 15px; outline: none; }
+.save-btn { background: #B89EF5; border: none; padding: 12px 20px; border-radius: 12px; font-weight: bold; cursor: pointer; width: 100%; }
