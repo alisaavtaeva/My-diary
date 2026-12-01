@@ -32,24 +32,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // --- СИСТЕМА УРОВНЕЙ ---
+    let userLevel = parseInt(localStorage.getItem('userLevel') || '1');
+    let userXP = parseInt(localStorage.getItem('userXP') || '0');
+    const levelNames = ["Новичок", "Ученик", "Космо-Кот", "Мастер Дел", "Гуру Продуктивности", "Повелитель Времени"];
+
+    function updateLevelUI() {
+        document.getElementById('level-display').textContent = `Уровень ${userLevel}: ${levelNames[Math.min(userLevel-1, levelNames.length-1)]}`;
+        const xpNeeded = userLevel * 50;
+        document.getElementById('xp-display').textContent = `${userXP} / ${xpNeeded} XP`;
+        document.getElementById('xp-progress').style.width = (userXP / xpNeeded * 100) + '%';
+    }
+
+    function addXP(amount) {
+        userXP += amount;
+        let xpNeeded = userLevel * 50;
+        if (userXP >= xpNeeded) {
+            userXP -= xpNeeded;
+            userLevel++;
+            localStorage.setItem('userLevel', userLevel);
+            document.getElementById('levelup-modal').style.display = 'flex'; // Показываем модалку
+        }
+        localStorage.setItem('userXP', userXP);
+        updateLevelUI();
+    }
+    document.getElementById('close-levelup').addEventListener('click', () => document.getElementById('levelup-modal').style.display = 'none');
+
     // --- ЗАДАЧИ ---
     const taskInput = document.getElementById('task-input');
     const addButton = document.getElementById('add-button');
     const taskList = document.getElementById('task-list');
     let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
-
-    // --- СТАТИСТИКА ---
-    // Загружаем историю (или создаем фейковую для красоты на первое время)
     let history = JSON.parse(localStorage.getItem('history') || '{}');
-    if (Object.keys(history).length === 0) {
-        // Создаем демо-данные за последние 7 дней
-        for(let i=0; i<7; i++) {
-            let d = new Date(); d.setDate(d.getDate() - i);
-            let dateStr = d.toISOString().split('T')[0];
-            history[dateStr] = { done: Math.floor(Math.random() * 5) + 1, total: 8 };
-        }
-        localStorage.setItem('history', JSON.stringify(history));
-    }
 
     function saveTasks() { localStorage.setItem('tasks', JSON.stringify(tasks)); }
 
@@ -58,6 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const done = tasks.filter(t => t.done).length;
         const dateStr = new Date().toISOString().split('T')[0];
         
+        // Обновляем историю (для графика)
         if (total > 0) {
             history[dateStr] = { done: done, total: total };
             localStorage.setItem('history', JSON.stringify(history));
@@ -79,9 +94,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (task.id === justAddedId) li.classList.add('just-done');
 
             const toggleTask = () => {
+                const wasDone = tasks[index].done;
                 tasks[index].done = !tasks[index].done;
                 tasks[index].id = Date.now();
-                saveTasks(); renderTasks(tasks[index].id);
+                saveTasks(); 
+                renderTasks(tasks[index].id);
+                
+                // Если выполнили, даем опыт
+                if (!wasDone && tasks[index].done) addXP(10);
             };
 
             const checkbox = document.createElement('div');
@@ -146,24 +166,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const daysInMonth = new Date(year, month + 1, 0).getDate();
         const startDayIndex = firstDay === 0 ? 6 : firstDay - 1; // Пн - первый день
 
-        // Заголовки дней недели
         ['пн','вт','ср','чт','пт','сб','вс'].forEach(d => {
             const el = document.createElement('div'); el.className = 'weekday'; el.textContent = d; calendarGrid.appendChild(el);
         });
 
-        // Пустые ячейки
         for (let i = 0; i < startDayIndex; i++) {
             const empty = document.createElement('div'); empty.className = 'day empty'; calendarGrid.appendChild(empty);
         }
 
-        // Дни
         for (let i = 1; i <= daysInMonth; i++) {
             const day = document.createElement('div');
             day.className = 'day';
             day.textContent = i;
             
             const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;
-            if (events[dateStr]) day.classList.add('has-event');
+            if (events[dateStr]) day.classList.add('has-event'); // Кружочек фиолетовый ТОЛЬКО если есть событие
 
             day.addEventListener('click', () => {
                 selectedDateStr = dateStr;
@@ -187,17 +204,46 @@ document.addEventListener('DOMContentLoaded', () => {
         renderCalendar();
     });
 
-    // --- ГРАФИКИ CHART.JS ---
+    // --- УВЕДОМЛЕНИЕ УТРОМ ---
+    // Проверяем, есть ли событие на сегодня при запуске
+    const todayStr = new Date().toISOString().split('T')[0];
+    if (events[todayStr]) {
+        setTimeout(() => {
+            alert(`Доброе утро! ☀️\nНапоминание на сегодня: ${events[todayStr]}`);
+        }, 1000); // Небольшая задержка, чтобы приложение успело загрузиться
+    }
+
+    // --- КОРМЕЖКА КОТИКА ---
+    document.getElementById('feed-btn').addEventListener('click', (e) => {
+        const catIcon = document.getElementById('feed-cat-icon');
+        catIcon.classList.add('happy');
+        
+        // Создаем анимацию сердечек
+        for (let i = 0; i < 5; i++) {
+            setTimeout(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '❤️';
+                // Позиция относительно кнопки
+                const rect = e.target.getBoundingClientRect();
+                heart.style.left = (rect.left + Math.random() * 50) + 'px';
+                heart.style.top = rect.top + 'px';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1000);
+            }, i * 100);
+        }
+
+        setTimeout(() => catIcon.classList.remove('happy'), 1500);
+    });
+
+    // --- ГРАФИКИ ---
     const ctx = document.getElementById('statsChart').getContext('2d');
     let chartInstance = null;
     let currentPeriod = 'week';
 
     window.updateChart = function() {
         if(chartInstance) chartInstance.destroy();
-        
-        let labels = [];
-        let doneData = [];
-        let pendingData = [];
+        let labels = [], doneData = [], pendingData = [];
 
         if (currentPeriod === 'week') {
             for (let i = 6; i >= 0; i--) {
@@ -208,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 doneData.push(dayData.done);
                 pendingData.push(Math.max(0, dayData.total - dayData.done));
             }
-        } else if (currentPeriod === 'month') {
+        } else {
             for (let i = 29; i >= 0; i--) {
                 let d = new Date(); d.setDate(d.getDate() - i);
                 let dateStr = d.toISOString().split('T')[0];
@@ -217,13 +263,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 doneData.push(dayData.done);
                 pendingData.push(Math.max(0, dayData.total - dayData.done));
             }
-        } else {
-            // Упрощенный год (по месяцам)
-            labels = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
-            for (let i=0; i<12; i++) {
-                doneData.push(Math.floor(Math.random() * 20)); // Заглушка для года
-                pendingData.push(Math.floor(Math.random() * 10));
-            }
         }
 
         chartInstance = new Chart(ctx, {
@@ -231,25 +270,12 @@ document.addEventListener('DOMContentLoaded', () => {
             data: {
                 labels: labels,
                 datasets: [
-                    {
-                        label: 'Выполнено',
-                        data: doneData,
-                        backgroundColor: '#B89EF5',
-                        borderRadius: 4,
-                        barPercentage: 0.6
-                    },
-                    {
-                        label: 'Не выполнено',
-                        data: pendingData,
-                        backgroundColor: '#444',
-                        borderRadius: 4,
-                        barPercentage: 0.6
-                    }
+                    { label: 'Выполнено', data: doneData, backgroundColor: '#B89EF5', borderRadius: 4, barPercentage: 0.6 },
+                    { label: 'Не выполнено', data: pendingData, backgroundColor: '#444', borderRadius: 4, barPercentage: 0.6 }
                 ]
             },
             options: {
-                responsive: true,
-                maintainAspectRatio: false,
+                responsive: true, maintainAspectRatio: false,
                 plugins: { legend: { display: false } },
                 scales: {
                     x: { stacked: true, grid: { display: false }, ticks: { color: '#666', font: {size: 10} } },
@@ -268,32 +294,32 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- МЕМЫ ---
-    document.getElementById('open-meme').addEventListener('click', async () => {
+    // --- МЕМЫ (ЛОКАЛЬНЫЕ) ---
+    document.getElementById('open-meme').addEventListener('click', () => {
         const modal = document.getElementById('meme-modal');
         const imgDiv = document.getElementById('meme-image');
         modal.style.display = 'flex';
         imgDiv.innerHTML = 'Ищу мем... 🐈‍⬛';
-        try {
-            const res = await fetch('https://meme-api.com/gimme/wholesomememes');
-            const data = await res.json();
-            imgDiv.innerHTML = `<img src="${data.url}" alt="Мем">`;
-        } catch { imgDiv.textContent = 'Котик не нашел мем :('; }
+
+        // Выбираем случайную картинку от 1 до 10 (назови файлы 1.jpg, 2.jpg и т.д. в папке memes)
+        const randomNum = Math.floor(Math.random() * 10) + 1;
+        const imgSrc = `memes/${randomNum}.jpg`; 
+
+        imgDiv.innerHTML = `<img src="${imgSrc}" alt="Мем" onerror="this.src='https://cdn-icons-png.flaticon.com/512/616/616430.png'; this.parentElement.innerHTML += '<p style=\\'margin-top:10px;font-size:12px;color:#888;\\'>Создай папку memes и закинь туда 1.jpg, 2.jpg и т.д.</p>'">`;
     });
-    document.getElementById('close-meme').addEventListener('click', () => document.getElementById('meme-modal').style.display = 'none');
     
-    // --- ОЧИСТКА ---
+    document.getElementById('close-meme').addEventListener('click', () => document.getElementById('meme-modal').style.display = 'none');
     document.getElementById('clear-data-btn').addEventListener('click', () => {
         if(confirm('Удалить все дела?')) { tasks = []; saveTasks(); renderTasks(); }
     });
 
     // Инициализация
+    updateLevelUI();
     renderTasks();
     renderCalendar();
     window.updateChart();
 });
 
-// Service Worker
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('/service-worker.js'));
 }
