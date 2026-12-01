@@ -2,28 +2,89 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My diary</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Мой Ежедневник</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#4A90E2">
+    <meta name="theme-color" content="#121212">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <!-- Подключаем красивый шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <h1>My diary 📔</h1>
+    <div class="app-container">
+        
+        <!-- Шапка с приветствием -->
+        <header class="header">
+            <div class="greeting">
+                <h1>привет,<br>солнце ♡</h1>
+                <p>сегодня ты можешь<br>больше, чем думаешь ♡</p>
+            </div>
+            <div class="cat-image">🐈‍⬛</div>
+        </header>
 
-    <div id="meme-container">
-        <button id="meme-button">Показать мем 🐱</button>
-        <div id="meme-image"></div>
+        <!-- Карточка прогресса -->
+        <div class="progress-card">
+            <div class="progress-text">
+                <span class="sparkle">✨</span> твои дела на сегодня:
+            </div>
+            <div class="progress-numbers">
+                <span id="completed-count">0</span> / <span id="total-count">0</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="motivation-badge">ты справишься ♡</div>
+        </div>
+
+        <!-- Добавление задачи -->
+        <div class="add-task-container">
+            <input type="text" id="task-input" placeholder="добавить задачу...">
+            <button id="add-button" class="circle-btn">↗</button>
+        </div>
+
+        <!-- Список задач -->
+        <ul id="task-list" class="task-list">
+            <!-- Задачи будут появляться здесь -->
+        </ul>
+
+        <!-- Кнопка мема -->
+        <div class="meme-button-container" id="open-meme">
+            <div class="meme-icon">🐈‍⬛</div>
+            <div class="meme-text">
+                <strong>нужен мем?</strong><br>
+                <span>зарядись хорошим настроением ♡</span>
+            </div>
+            <div class="meme-arrow">→</div>
+        </div>
+
+        <!-- Нижнее меню (для красоты) -->
+        <nav class="bottom-nav">
+            <div class="nav-item active">
+                <span class="icon">🏠</span>
+                <span>главная</span>
+            </div>
+            <div class="nav-item">
+                <span class="icon">📅</span>
+                <span>календарь</span>
+            </div>
+            <div class="nav-item">
+                <span class="icon">📊</span>
+                <span>статистика</span>
+            </div>
+            <div class="nav-item">
+                <span class="icon">⚙️</span>
+                <span>настройки</span>
+            </div>
+        </nav>
     </div>
 
-    <div id="tasks-container">
-        <h2>Мои дела</h2>
-        <div id="add-task">
-            <input type="text" id="task-input" placeholder="Что нужно сделать?">
-            <button id="add-button">Добавить</button>
+    <!-- Всплывающее окно для мема -->
+    <div id="meme-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-meme">&times;</span>
+            <div id="meme-image">Загружаю...</div>
         </div>
-        <ul id="task-list"></ul>
     </div>
 
     <script src="script.js"></script>
