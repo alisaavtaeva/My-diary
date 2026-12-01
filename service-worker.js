@@ -1,4 +1,4 @@
-const CACHE_NAME = 'diary-cache-v11'; // Обязательно меняем версию!
+const CACHE_NAME = 'diary-cache-v12'; // ОБЯЗАТЕЛЬНО НОВАЯ ВЕРСИЯ
 const urlsToCache = [ './', './index.html', './style.css', './script.js', './manifest.json' ];
 
 self.addEventListener('install', event => {
