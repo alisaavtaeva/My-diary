@@ -20,9 +20,9 @@
                     <h1>привет,<br>солнце ♡</h1>
                     <p>сегодня ты можешь<br>больше, чем думаешь ♡</p>
                 </div>
-                <!-- Настоящий котик -->
-               <!-- Твоя картинка -->
-                    <img src="my-cat.jpd" class="cat-image" alt="Котик">
+                <!-- ВНИМАНИЕ: Проверь название файла ниже! -->
+                <img src="my-cat.jpg" class="cat-image" alt="Котик" onerror="this.style.display='none'">
+            </header>
 
             <div class="progress-card">
                 <div class="progress-text"><span class="sparkle">✨</span> твои дела на сегодня:</div>
@@ -48,16 +48,14 @@
             </div>
         </main>
 
-        <!-- ЭКРАН 2: КАЛЕНДАРЬ -->
         <main id="view-calendar" class="view">
             <h2 class="page-title">Календарь</h2>
             <div class="placeholder-card">
                 <p>Здесь будет твой календарь на месяц.</p>
-                <p class="text-small">Пока что мы только учимся, поэтому тут можно добавить список дел на будущее.</p>
+                <p class="text-small">Пока что тут можно добавить список дел на будущее.</p>
             </div>
         </main>
 
-        <!-- ЭКРАН 3: СТАТИСТИКА -->
         <main id="view-stats" class="view">
             <h2 class="page-title">Статистика</h2>
             <div class="stats-grid">
@@ -70,12 +68,8 @@
                     <span class="stat-label">В процессе</span>
                 </div>
             </div>
-            <div class="placeholder-card">
-                <p>Твоя продуктивность растет! 📈</p>
-            </div>
         </main>
 
-        <!-- ЭКРАН 4: НАСТРОЙКИ -->
         <main id="view-settings" class="view">
             <h2 class="page-title">Настройки</h2>
             <div class="settings-list">
@@ -84,7 +78,6 @@
             </div>
         </main>
 
-        <!-- Нижнее меню -->
         <nav class="bottom-nav">
             <div class="nav-item active" data-target="view-home">
                 <span class="icon">🏠</span><span>главная</span>
