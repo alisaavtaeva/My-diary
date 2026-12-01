@@ -7,7 +7,11 @@
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#121212">
+    <!-- Иконка для iOS -->
+    <link rel="apple-touch-icon" href="icons/icon-512.png">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Подключаем библиотеку для графиков -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="app-container">
@@ -19,7 +23,11 @@
                     <h1>привет,<br>солнце ♡</h1>
                     <p>сегодня ты можешь<br>больше, чем думаешь ♡</p>
                 </div>
-                <img src="icons/my-cat.jpg" class="cat-image" alt="Котик" onerror="this.src='https://cdn-icons-png.flaticon.com/512/616/616430.png'">
+                <!-- Фото котика с одеждой -->
+                <div class="cat-container">
+                    <img src="icons/my-cat.jpg" class="cat-image" alt="Котик" onerror="this.src='https://cdn-icons-png.flaticon.com/512/616/616430.png'">
+                    <div id="home-cat-accessory" class="cat-accessory"></div>
+                </div>
             </header>
 
             <div class="progress-card">
@@ -38,10 +46,7 @@
 
             <div class="meme-button-container" id="open-meme">
                 <div class="meme-icon">🐈‍⬛</div>
-                <div class="meme-text">
-                    <strong>нужен мем?</strong><br>
-                    <span>зарядись хорошим настроением ♡</span>
-                </div>
+                <div class="meme-text"><strong>нужен мем?</strong><br><span>зарядись хорошим настроением ♡</span></div>
                 <div class="meme-arrow">→</div>
             </div>
         </main>
@@ -49,26 +54,22 @@
         <!-- ЭКРАН 2: КАЛЕНДАРЬ -->
         <main id="view-calendar" class="view">
             <header class="page-header">
-                <h2 class="page-title">твой космо-календарь ✨</h2>
+                <h2 class="page-title">твой календарь ✨</h2>
+                <div class="calendar-controls">
+                    <button id="prev-month">◀</button>
+                    <span id="current-month-year">Октябрь 2023</span>
+                    <button id="next-month">▶</button>
+                </div>
             </header>
             
-            <!-- Котик в шаре -->
             <div class="calendar-banner">
                 <div class="astronaut-cat">🐈‍⬛</div>
-                <div class="banner-text">
-                    <strong>покорми котика</strong><br>
-                    <span>за выполненные дела!</span>
-                </div>
+                <div class="banner-text"><strong>покорми котика</strong><br><span>за выполненные дела!</span></div>
                 <button class="feed-btn">дать вкусняшку ✨</button>
             </div>
 
-            <!-- Сетка календаря -->
-            <div class="calendar-grid">
-                <div class="weekday">пн</div><div class="weekday">вт</div><div class="weekday">ср</div><div class="weekday">чт</div><div class="weekday">пт</div><div class="weekday">сб</div><div class="weekday">вс</div>
-                
-                <div class="day empty"></div><div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day star-day">5</div><div class="day star-day">6</div>
-                <div class="day">7</div><div class="day done-day">8</div><div class="day done-day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div>
-                <div class="day">14</div><div class="day">15</div><div class="day done-day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day">20</div>
+            <div class="calendar-grid" id="calendar-grid">
+                <!-- Дни генерируются через JS -->
             </div>
         </main>
 
@@ -88,17 +89,20 @@
                 </div>
             </div>
 
+            <!-- Блок с графиком -->
             <div class="chart-container">
-                <svg viewBox="0 0 100 30" class="activity-chart">
-                    <path d="M0,25 Q10,20 20,15 T40,10 T60,20 T80,5 T100,15" fill="none" stroke="#B89EF5" stroke-width="2"/>
-                </svg>
-                <p class="chart-text">активность за неделю</p>
-            </div>
-
-            <div class="achievements-grid">
-                <div class="achieve-card"><span>📖</span><p>Мемный магнит</p></div>
-                <div class="achieve-card locked"><span>⏰</span><p>Укротитель дедлайнов</p></div>
-                <div class="achieve-card"><span>☀️</span><p>Ранняя пташка</p></div>
+                <div class="chart-filters">
+                    <button class="filter-btn active" data-period="week">Неделя</button>
+                    <button class="filter-btn" data-period="month">Месяц</button>
+                    <button class="filter-btn" data-period="year">Год</button>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="statsChart"></canvas>
+                </div>
+                <p class="chart-legend">
+                    <span class="dot purple"></span> Выполнено &nbsp;&nbsp;
+                    <span class="dot grey"></span> Не выполнено
+                </p>
             </div>
         </main>
 
@@ -109,15 +113,23 @@
             </header>
 
             <div class="pet-customization">
-                <div class="pet-preview">🐈‍⬛</div>
+                <div class="pet-preview-container">
+                    <img src="icons/my-cat.jpg" class="pet-preview-img" onerror="this.src='https://cdn-icons-png.flaticon.com/512/616/616430.png'">
+                    <div id="preview-cat-accessory" class="cat-accessory"></div>
+                </div>
                 <p>приодень помощника</p>
+                
+                <!-- Выбор одежды -->
+                <div class="accessories-list">
+                    <div class="accessory-item" data-acc="">❌</div>
+                    <div class="accessory-item" data-acc="🎩">🎩</div>
+                    <div class="accessory-item" data-acc="👑">👑</div>
+                    <div class="accessory-item" data-acc="🎀">🎀</div>
+                    <div class="accessory-item" data-acc="🕶️">🕶️</div>
+                </div>
             </div>
 
             <div class="settings-group">
-                <div class="setting-item">
-                    <span>Включить мурчание при тапах 🐾</span>
-                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
-                </div>
                 <div class="setting-item">
                     <span>Ночной режим 🌙</span>
                     <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
@@ -137,11 +149,21 @@
         </nav>
     </div>
 
-    <!-- Модальное окно для мема -->
+    <!-- Модалка для мемов -->
     <div id="meme-modal" class="modal">
         <div class="modal-content">
             <span class="close-btn" id="close-meme">&times;</span>
             <div id="meme-image">Загружаю...</div>
+        </div>
+    </div>
+
+    <!-- Модалка для календаря -->
+    <div id="event-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-event">&times;</span>
+            <h3 id="event-date-title">Событие</h3>
+            <input type="text" id="event-input" placeholder="Что случилось в этот день?">
+            <button id="save-event-btn" class="save-btn">Сохранить</button>
         </div>
     </div>
 
