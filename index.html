@@ -8,78 +8,99 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#121212">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
-    <!-- Подключаем красивый шрифт -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="app-container">
         
-        <!-- Шапка с приветствием -->
-        <header class="header">
-            <div class="greeting">
-                <h1>привет,<br>солнце ♡</h1>
-                <p>сегодня ты можешь<br>больше, чем думаешь ♡</p>
-            </div>
-            <div class="cat-image">🐈‍⬛</div>
-        </header>
+        <!-- ЭКРАН 1: ГЛАВНАЯ -->
+        <main id="view-home" class="view active">
+            <header class="header">
+                <div class="greeting">
+                    <h1>привет,<br>солнце ♡</h1>
+                    <p>сегодня ты можешь<br>больше, чем думаешь ♡</p>
+                </div>
+                <!-- Настоящий котик -->
+                <img src="https://png.pngtree.com/png-clipart/20231018/original/pngtree-black-cat-peeking-png-image_13339531.png" class="cat-image" alt="Котик">
+            </header>
 
-        <!-- Карточка прогресса -->
-        <div class="progress-card">
-            <div class="progress-text">
-                <span class="sparkle">✨</span> твои дела на сегодня:
+            <div class="progress-card">
+                <div class="progress-text"><span class="sparkle">✨</span> твои дела на сегодня:</div>
+                <div class="progress-numbers"><span id="completed-count">0</span> / <span id="total-count">0</span></div>
+                <div class="progress-bar-container"><div class="progress-bar" id="progress-bar"></div></div>
+                <div class="motivation-badge">ты справишься ♡</div>
             </div>
-            <div class="progress-numbers">
-                <span id="completed-count">0</span> / <span id="total-count">0</span>
+
+            <div class="add-task-container">
+                <input type="text" id="task-input" placeholder="добавить задачу...">
+                <button id="add-button" class="circle-btn">↗</button>
             </div>
-            <div class="progress-bar-container">
-                <div class="progress-bar" id="progress-bar"></div>
+
+            <ul id="task-list" class="task-list"></ul>
+
+            <div class="meme-button-container" id="open-meme">
+                <div class="meme-icon">🐈‍⬛</div>
+                <div class="meme-text">
+                    <strong>нужен мем?</strong><br>
+                    <span>зарядись хорошим настроением ♡</span>
+                </div>
+                <div class="meme-arrow">→</div>
             </div>
-            <div class="motivation-badge">ты справишься ♡</div>
-        </div>
+        </main>
 
-        <!-- Добавление задачи -->
-        <div class="add-task-container">
-            <input type="text" id="task-input" placeholder="добавить задачу...">
-            <button id="add-button" class="circle-btn">↗</button>
-        </div>
-
-        <!-- Список задач -->
-        <ul id="task-list" class="task-list">
-            <!-- Задачи будут появляться здесь -->
-        </ul>
-
-        <!-- Кнопка мема -->
-        <div class="meme-button-container" id="open-meme">
-            <div class="meme-icon">🐈‍⬛</div>
-            <div class="meme-text">
-                <strong>нужен мем?</strong><br>
-                <span>зарядись хорошим настроением ♡</span>
+        <!-- ЭКРАН 2: КАЛЕНДАРЬ -->
+        <main id="view-calendar" class="view">
+            <h2 class="page-title">Календарь</h2>
+            <div class="placeholder-card">
+                <p>Здесь будет твой календарь на месяц.</p>
+                <p class="text-small">Пока что мы только учимся, поэтому тут можно добавить список дел на будущее.</p>
             </div>
-            <div class="meme-arrow">→</div>
-        </div>
+        </main>
 
-        <!-- Нижнее меню (для красоты) -->
+        <!-- ЭКРАН 3: СТАТИСТИКА -->
+        <main id="view-stats" class="view">
+            <h2 class="page-title">Статистика</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="stat-done">0</span>
+                    <span class="stat-label">Выполнено</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="stat-pending">0</span>
+                    <span class="stat-label">В процессе</span>
+                </div>
+            </div>
+            <div class="placeholder-card">
+                <p>Твоя продуктивность растет! 📈</p>
+            </div>
+        </main>
+
+        <!-- ЭКРАН 4: НАСТРОЙКИ -->
+        <main id="view-settings" class="view">
+            <h2 class="page-title">Настройки</h2>
+            <div class="settings-list">
+                <button class="settings-btn" id="clear-data-btn">Очистить все дела 🗑️</button>
+                <div class="settings-info">Версия приложения 1.0</div>
+            </div>
+        </main>
+
+        <!-- Нижнее меню -->
         <nav class="bottom-nav">
-            <div class="nav-item active">
-                <span class="icon">🏠</span>
-                <span>главная</span>
+            <div class="nav-item active" data-target="view-home">
+                <span class="icon">🏠</span><span>главная</span>
             </div>
-            <div class="nav-item">
-                <span class="icon">📅</span>
-                <span>календарь</span>
+            <div class="nav-item" data-target="view-calendar">
+                <span class="icon">📅</span><span>календарь</span>
             </div>
-            <div class="nav-item">
-                <span class="icon">📊</span>
-                <span>статистика</span>
+            <div class="nav-item" data-target="view-stats">
+                <span class="icon">📊</span><span>статистика</span>
             </div>
-            <div class="nav-item">
-                <span class="icon">⚙️</span>
-                <span>настройки</span>
+            <div class="nav-item" data-target="view-settings">
+                <span class="icon">⚙️</span><span>настройки</span>
             </div>
         </nav>
     </div>
 
-    <!-- Всплывающее окно для мема -->
     <div id="meme-modal" class="modal">
         <div class="modal-content">
             <span class="close-btn" id="close-meme">&times;</span>
